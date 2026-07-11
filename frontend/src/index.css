@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  /* Kiwi Palette */
+  --color-kiwi-dark: #007F73;
+  --color-kiwi-main: #04B080;
+  --color-kiwi-light: #92D28D;
+  --color-kiwi-pale: #FFEBAE;
+
+  /* Layout Backgrounds - fresh, light greens */
+  --bg-main: #F0FAF4;
+  --bg-panel: #FFFFFF;
+  --bg-navbar: #007F73;
+  --bg-hero: linear-gradient(135deg, #007F73 0%, #04B080 50%, #92D28D 100%);
+  --bg-section-alt: #E6F5ED;
+  --border-color: #C8E6D0;
+
+  /* Text */
+  --text-main: #1A3C34;
+  --text-muted: #5A7D6F;
+  --text-on-dark: #FFFFFF;
+  --text-on-dark-muted: rgba(255,255,255,0.75);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4, h5, h6 { margin: 0; }
+
+/* ─── Panel Card ─── */
+.panel {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 127, 115, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.panel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 127, 115, 0.1);
+}
+
+.panel-header {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ─── Buttons ─── */
+.btn-primary {
+  background: var(--color-kiwi-main);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  padding: 0.85rem 1.8rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(4, 176, 128, 0.3);
+  letter-spacing: 0.3px;
+}
+
+.btn-primary:hover {
+  background: var(--color-kiwi-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(0, 127, 115, 0.35);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--color-kiwi-dark);
+  border: 2px solid var(--color-kiwi-dark);
+  border-radius: 12px;
+  padding: 0.8rem 1.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-outline:hover {
+  background: var(--color-kiwi-dark);
+  color: #FFFFFF;
+}
+
+/* ─── Upload Dropzone ─── */
+.upload-dropzone {
+  border: 2px dashed var(--color-kiwi-light);
+  background: rgba(146, 210, 141, 0.08);
+  border-radius: 16px;
+  text-align: center;
+  padding: 4rem 2rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upload-dropzone:hover, .upload-dropzone.drag-active {
+  border-color: var(--color-kiwi-main);
+  background: rgba(4, 176, 128, 0.08);
+  transform: scale(1.01);
+}
+
+/* ─── Animations ─── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+.animate-in {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.spin-icon {
+  animation: spin 1s linear infinite;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 1024px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-content h1 { font-size: 2.5rem !important; }
+  .features-grid { grid-template-columns: 1fr !important; }
+}

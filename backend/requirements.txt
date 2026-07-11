@@ -1,0 +1,6 @@
+torch>=2.0.1
+torchvision>=0.15.2
+torchaudio>=2.0.2
+opencv-python>=4.8.0.76
+librosa>=0.10.1
+openai-whisper>=20231117
